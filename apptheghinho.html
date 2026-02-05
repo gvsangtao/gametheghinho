@@ -1,0 +1,695 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="vi"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Flashcard Hóa Học - Năng Lượng Hóa Học&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--primary: #4facfe;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--secondary: #00f2fe;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--accent: #ff5858;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--success: #00b09b;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--dark: #2d3436;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--light: #f5f6fa;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--card-bg: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--shadow: 0 10px 30px rgba(0,0,0,0.15);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--dark);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- Header &amp; Nav --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255,255,255,0.9);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 2px 10px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(10px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: sticky;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 100;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>h1 { font-size: 1.5rem; color: #0984e3; margin-bottom: 5px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.subtitle { font-size: 0.9rem; color: #636e72; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-menu {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid var(--primary);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--primary);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 8px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-btn.active, .nav-btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--primary);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- Main Container --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>main {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 800px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- MODE 1: STUDY (Flip Card) --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.scene {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 500px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 350px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>perspective: 1000px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform-style: preserve-3d;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card.is-flipped {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: rotateY(180deg);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card__face {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backface-visibility: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--card-bg);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: var(--shadow);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(0,0,0,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card__face--front { font-size: 1.4rem; font-weight: 600; color: #2d3436; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card__face--back { transform: rotateY(180deg); background: #fdfdfd; color: #00cec9; font-size: 1.3rem; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card-hint { font-size: 0.8rem; color: #b2bec3; margin-top: 15px; font-style: italic; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.study-controls {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 500px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-action {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 5px 15px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-miss { background: #ff7675; color: white; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-know { background: var(--success); color: white; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-action:active { transform: scale(0.95); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tts-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>right: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 35px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 35px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- MODE 2: SPEED QUIZ --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.quiz-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 600px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: var(--shadow);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.timer-bar { width: 100%; height: 8px; background: #dfe6e9; border-radius: 4px; overflow: hidden; margin-bottom: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.timer-progress { height: 100%; background: var(--accent); width: 100%; transition: width 1s linear; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.quiz-question { font-size: 1.3rem; font-weight: bold; text-align: center; margin-bottom: 25px; min-height: 60px; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.option-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #f1f2f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.option-btn:hover { background: #dfe4ea; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.option-btn.correct { background: #00b894; color: white; border-color: #00b894; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.option-btn.wrong { background: #ff7675; color: white; border-color: #ff7675; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- MODE 3: CLASSROOM TRADE --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.trade-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 25px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: var(--shadow);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 90%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 400px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 5px solid var(--primary);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.trade-role { text-transform: uppercase; letter-spacing: 2px; font-weight: bold; color: var(--primary); margin-bottom: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.trade-btn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--success);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- COMMON UI ELEMENTS --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.stats-bar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 500px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(0,0,0,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 30px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.hidden { display: none !important; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed; top: 0; left: 0; width: 100%; height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(0,0,0,0.8);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex; justify-content: center; align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 1000;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-content {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white; padding: 30px; border-radius: 20px; text-align: center; max-width: 90%; width: 400px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.big-score { font-size: 3rem; color: var(--primary); font-weight: bold; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Mobile adjustment */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (max-width: 600px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.options-grid { grid-template-columns: 1fr; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.scene { height: 280px; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>h1 { font-size: 1.2rem; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* HTML formatting for Chemistry */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sub { font-size: 0.7em; vertical-align: sub; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sup { font-size: 0.7em; vertical-align: super; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;🧪 Năng Lượng Hóa Học&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="subtitle"&gt;Flashcard Thông Minh&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="nav-menu"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="nav-btn active" onclick="switchMode('study')"&gt;📖 Luyện Tập&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="nav-btn" onclick="switchMode('quiz')"&gt;⚡ Speed Quiz&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="nav-btn" onclick="switchMode('trade')"&gt;🤝 Quiz &amp; Trade&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="nav-btn" onclick="showStats()"&gt;📊 Thống Kê&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;main id="app-container"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="mode-study" class="mode-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="scene"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="card" onclick="flipCard(this)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="card__face card__face--front"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="tts-btn" onclick="event.stopPropagation(); speakText(currentCard.question)"&gt;🔊&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="study-question"&gt;Câu hỏi đang tải...&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card-hint"&gt;Chạm để xem đáp án&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="card__face card__face--back"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="tts-btn" onclick="event.stopPropagation(); speakText(currentCard.answer)"&gt;🔊&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="study-answer"&gt;Đáp án&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="study-controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn-action btn-miss" onclick="handleSwipe('left')"&gt;❌ Chưa nhớ (Lặp lại)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn-action btn-know" onclick="handleSwipe('right')"&gt;✅ Đã nhớ (+10 XP)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="text-align: center; margin-top: 15px; color: white; font-size: 0.9rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Thẻ còn lại: &lt;span id="cards-remaining"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="mode-quiz" class="mode-section hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="quiz-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="display:flex; justify-content:space-between; margin-bottom:10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span&gt;Câu: &lt;b id="quiz-count"&gt;1/10&lt;/b&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span&gt;Điểm: &lt;b id="quiz-score" style="color:var(--primary)"&gt;0&lt;/b&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="timer-bar"&gt;&lt;div class="timer-progress" id="quiz-timer"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="quiz-question" id="quiz-q-text"&gt;Câu hỏi Quiz&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="options-grid" id="quiz-options"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="mode-trade" class="mode-section hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="trade-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="trade-role"&gt;Thẻ Bài Của Bạn&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="min-height: 80px; display: flex; align-items: center; justify-content: center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 id="trade-question"&gt;Câu hỏi&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="trade-answer-box" class="hidden" style="margin-top: 20px; color: var(--success); font-weight: bold; background: #f0fdf4; padding: 10px; border-radius: 8px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span id="trade-answer"&gt;Đáp án&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="document.getElementById('trade-answer-box').classList.toggle('hidden')" style="margin-top: 20px; background:none; border:none; text-decoration: underline; color: #999; cursor: pointer;"&gt;Hiện/Ẩn đáp án&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="trade-btn" onclick="handleTradeSuccess()"&gt;✅ Trade Thành Công!&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="margin-top: 10px; font-size: 0.9rem; color: #666;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Điểm tích lũy: &lt;b id="trade-score" style="color: var(--primary)"&gt;0&lt;/b&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top: 20px; color: white; text-align: center; max-width: 400px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;ℹ️ &lt;b&gt;Luật chơi:&lt;/b&gt; Tìm bạn khác, đố nhau. Nếu cả 2 trả lời đúng, bấm "Trade Thành Công" để đổi thẻ mới và cộng điểm.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div style="display: flex; justify-content: center; padding-bottom: 20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stats-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;⭐ XP: &lt;span id="total-xp"&gt;0&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;🔥 Streak: &lt;span id="streak-days"&gt;1&lt;/span&gt; ngày&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="result-modal" class="modal hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;🎉 Kết Quả&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="big-score" id="modal-score"&gt;100&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="modal-msg"&gt;Xuất sắc!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="nav-btn active" onclick="closeModal()" style="margin-top: 20px;"&gt;Đóng&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 1. CONFIG &amp; DATA ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Dữ liệu câu hỏi Hóa học - Năng lượng</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const originalData = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ q: "Phản ứng tỏa nhiệt có giá trị biến thiên enthalpy như thế nào?", a: "&amp;Delta;&lt;sub&gt;r&lt;/sub&gt;H &lt; 0" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ q: "Phản ứng thu nhiệt có giá trị biến thiên enthalpy như thế nào?", a: "&amp;Delta;&lt;sub&gt;r&lt;/sub&gt;H &gt; 0" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ q: "Ký hiệu của Enthalpy tạo thành chuẩn là gì?", a: "&amp;Delta;&lt;sub&gt;f&lt;/sub&gt;H&lt;sup&gt;0&lt;/sup&gt;&lt;sub&gt;298&lt;/sub&gt;" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ q: "Điều kiện chuẩn của phản ứng nhiệt hóa học là gì?", a: "1 bar và 25°C (298.15 K)" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ q: "Đơn vị thường dùng của biến thiên Enthalpy là?", a: "kJ hoặc kJ/mol" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ q: "Trong phản ứng tỏa nhiệt, nhiệt độ môi trường xung quanh sẽ...", a: "Tăng lên" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ q: "Để phá vỡ một liên kết hóa học, cần phải làm gì?", a: "Cung cấp năng lượng (Thu nhiệt)" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ q: "Khi hình thành một liên kết hóa học, năng lượng sẽ...", a: "Giải phóng (Tỏa nhiệt)" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ q: "Phương trình nhiệt hóa học bao gồm phương trình phản ứng và...", a: "Trạng thái chất &amp; &amp;Delta;&lt;sub&gt;r&lt;/sub&gt;H" },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{ q: "Công thức tính &amp;Delta;&lt;sub&gt;r&lt;/sub&gt;H dựa trên năng lượng liên kết (Eb)?", a: "&amp;sum;E&lt;sub&gt;b&lt;/sub&gt;(cđ) - &amp;sum;E&lt;sub&gt;b&lt;/sub&gt;(sp)" }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// State Management</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let studyQueue = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let currentCard = {};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let userStats = { xp: 0, streak: 1, lastLogin: new Date().toDateString() };</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Quiz State</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let quizQuestions = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let quizIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let quizScore = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let quizTimer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let timeLeft = 10;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let canAnswer = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Trade State</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let tradePoints = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 2. INITIALIZATION ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.onload = function() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadData();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>initStudyMode();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateUIStats();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadData() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const saved = localStorage.getItem('chemFlashcards_stats');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(saved) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>userStats = JSON.parse(saved);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Check streak logic here if needed</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveData() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem('chemFlashcards_stats', JSON.stringify(userStats));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateUIStats();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateUIStats() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('total-xp').innerText = userStats.xp;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('streak-days').innerText = userStats.streak;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function switchMode(mode) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Reset Nav</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.nav-btn').forEach(b =&gt; b.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll(`.nav-btn[onclick="switchMode('${mode}')"]`).forEach(b =&gt; b.classList.add('active'));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Hide all sections</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.mode-section').forEach(el =&gt; el.classList.add('hidden'));</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Show selected</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById(`mode-${mode}`).classList.remove('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Init specific mode logic</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(mode === 'study') initStudyMode();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(mode === 'quiz') startQuiz();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(mode === 'trade') initTradeMode();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 3. LOGIC: STUDY MODE (Spaced Repetition Lite) ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function initStudyMode() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Clone data to queue</p>
+<p class="p1"><span class="Apple-converted-space">        </span>studyQueue = [...originalData];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Shuffle</p>
+<p class="p1"><span class="Apple-converted-space">        </span>studyQueue.sort(() =&gt; Math.random() - 0.5);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadNextStudyCard();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadNextStudyCard() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cardEl = document.querySelector('.scene .card');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cardEl.classList.remove('is-flipped'); // Reset flip</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(studyQueue.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert("Chúc mừng! Bạn đã hoàn thành phiên học.");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initStudyMode(); // Reset</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentCard = studyQueue[0];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('study-question').innerHTML = currentCard.q;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('study-answer').innerHTML = currentCard.a;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('cards-remaining').innerText = studyQueue.length;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 200);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function flipCard(el) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>el.classList.toggle('is-flipped');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleSwipe(direction) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cardEl = document.querySelector('.scene .card');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Visual feedback animation could go here</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (direction === 'right') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Đã nhớ -&gt; Remove from queue, +XP</p>
+<p class="p1"><span class="Apple-converted-space">            </span>studyQueue.shift();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>userStats.xp += 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>playSound('correct');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Chưa nhớ -&gt; Move to end of queue (Spaced Repetition logic)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const missedCard = studyQueue.shift();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>studyQueue.push(missedCard);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Insert random delay card if queue is small to prevent immediate repeat</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(studyQueue.length &gt; 2) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Shuffle logic slightly to push it back 3-5 slots?<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Simple push to end is fine for basic web app</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>playSound('wrong');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadNextStudyCard();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 4. LOGIC: QUIZ MODE (Speed Quiz) ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function startQuiz() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>quizQuestions = [...originalData].sort(() =&gt; Math.random() - 0.5);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>quizIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>quizScore = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadQuizQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadQuizQuestion() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(quizIndex &gt;= 10 || quizIndex &gt;= quizQuestions.length) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showResultModal(quizScore, "Kết thúc Quiz!");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const q = quizQuestions[quizIndex];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('quiz-count').innerText = `${quizIndex + 1}/${Math.min(10, quizQuestions.length)}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('quiz-score').innerText = quizScore;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('quiz-q-text').innerHTML = q.q;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Generate Options</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let options = [q.a];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Get 3 random wrong answers</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let distractors = originalData</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.filter(item =&gt; item.a !== q.a)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.map(item =&gt; item.a)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.sort(() =&gt; Math.random() - 0.5)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.slice(0, 3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>options = options.concat(distractors).sort(() =&gt; Math.random() - 0.5);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const optionsContainer = document.getElementById('quiz-options');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>optionsContainer.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>options.forEach(opt =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btn = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.className = 'option-btn';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.innerHTML = opt; // innerHTML allows formatting</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.onclick = () =&gt; checkQuizAnswer(btn, opt === q.a);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>optionsContainer.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Timer Reset</p>
+<p class="p1"><span class="Apple-converted-space">        </span>resetTimer();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>canAnswer = true;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function resetTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>clearInterval(quizTimer);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>timeLeft = 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const bar = document.getElementById('quiz-timer');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>bar.style.width = '100%';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>bar.style.backgroundColor = 'var(--accent)';</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>quizTimer = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timeLeft -= 0.1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bar.style.width = `${(timeLeft/10)*100}%`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(timeLeft &lt;= 3) bar.style.backgroundColor = 'red';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(timeLeft &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clearInterval(quizTimer);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>handleTimeOut();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 100);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function checkQuizAnswer(btnEl, isCorrect) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(!canAnswer) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>canAnswer = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>clearInterval(quizTimer);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(isCorrect) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btnEl.classList.add('correct');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Score logic</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let points = 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(timeLeft &gt; 5) points += 5; // Speed bonus</p>
+<p class="p1"><span class="Apple-converted-space">            </span>quizScore += points;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>userStats.xp += points;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>playSound('correct');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btnEl.classList.add('wrong');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Highlight correct one</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const allBtns = document.querySelectorAll('.option-btn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>allBtns.forEach(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if(b.innerHTML === quizQuestions[quizIndex].a) b.classList.add('correct');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>playSound('wrong');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>quizIndex++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loadQuizQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 1500);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleTimeOut() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>canAnswer = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const allBtns = document.querySelectorAll('.option-btn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>allBtns.forEach(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">             </span>if(b.innerHTML === quizQuestions[quizIndex].a) b.classList.add('correct');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>playSound('wrong');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>quizIndex++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loadQuizQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 1500);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 5. LOGIC: TRADE MODE (Classroom) ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function initTradeMode() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tradePoints = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('trade-score').innerText = tradePoints;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadRandomTradeCard();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadRandomTradeCard() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const randItem = originalData[Math.floor(Math.random() * originalData.length)];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('trade-question').innerHTML = randItem.q;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('trade-answer').innerHTML = randItem.a;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('trade-answer-box').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleTradeSuccess() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tradePoints++;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>userStats.xp += 5; // Reward</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('trade-score').innerText = tradePoints;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>playSound('correct');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Animation effect</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const card = document.querySelector('.trade-card');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card.style.transform = 'scale(0.95)';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>card.style.transform = 'scale(1)';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loadRandomTradeCard();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}, 200);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 6. UTILS (TTS, Audio, Modal) ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function speakText(text) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Remove HTML tags for reading</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cleanText = text.replace(/&lt;[^&gt;]*&gt;?/gm, '');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const utterance = new SpeechSynthesisUtterance(cleanText);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>utterance.lang = 'vi-VN';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>utterance.rate = 0.9;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.speechSynthesis.speak(utterance);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function playSound(type) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ctx = new (window.AudioContext || window.webkitAudioContext)();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const osc = ctx.createOscillator();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const gain = ctx.createGain();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>osc.connect(gain);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gain.connect(ctx.destination);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(type === 'correct') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>osc.type = 'sine';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>osc.frequency.setValueAtTime(600, ctx.currentTime);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>osc.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gain.gain.setValueAtTime(0.1, ctx.currentTime);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>osc.start();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>osc.stop(ctx.currentTime + 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>osc.type = 'sawtooth';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>osc.frequency.setValueAtTime(300, ctx.currentTime);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gain.gain.setValueAtTime(0.1, ctx.currentTime);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>osc.start();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>osc.stop(ctx.currentTime + 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showResultModal(score, msg) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('result-modal').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('modal-score').innerText = score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('modal-msg').innerText = msg;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeModal() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('result-modal').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>switchMode('study'); // Back to main</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showStats() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const total = originalData.length;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const currentXP = userStats.xp;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const days = userStats.streak;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert(`📊 THỐNG KÊ HỌC TẬP\n\nTổng XP: ${currentXP}\nChuỗi ngày học: ${days}\n\nCố gắng duy trì luyện tập mỗi ngày nhé!`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
